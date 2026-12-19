@@ -1,0 +1,52 @@
+{
+  "f5_source_commit": "2f866649b779881af8bd644e76b9a6d95053da29",
+  "f5_package_version": "1.1.22",
+  "checkpoint": {
+    "path_relative_to_project": "F5-TTS\\ckpts\\my_voice\\pretrained_model_1250000.safetensors",
+    "present": true,
+    "bytes": 1348435761,
+    "sha256": "670900fd14e6c458b95da6e9ed317cdb20dbaf7a1c02ac06a05475a9d32b6a38",
+    "file_format": "safetensors",
+    "text_embedding_shapes": [
+      {
+        "key": "ema_model.transformer.text_embed.text_embed.weight",
+        "shape": [
+          2546,
+          512
+        ]
+      }
+    ],
+    "expected_text_embedding_shape": [
+      2546,
+      512
+    ],
+    "text_embedding_shape_matches_vocabulary_and_config": true,
+    "fine_tuned_model_last_present": false
+  },
+  "vocabulary": {
+    "expected_from_trainer_source": "F5-TTS/data/Emilia_ZH_EN_pinyin/vocab.txt",
+    "tokenizer": "pinyin",
+    "token_count_including_blank_first_token": 2545,
+    "first_entry_repr": "' '",
+    "unique_entries": 2545,
+    "sha256_expected": "2a05f992e00af9b0bd3800a8d23e78d520dbd705284ed2eedb5f4bd29398fa3c",
+    "training_vocab_present": true,
+    "training_vocab_exact_byte_match": true,
+    "v1_base_huggingface_vocab_candidates": [
+      {
+        "path_relative_to_hf_hub": "84e5a410d9cead4de2f847e7c9369a6440bdfaca\\F5TTS_v1_Base\\vocab.txt",
+        "sha256": "2a05f992e00af9b0bd3800a8d23e78d520dbd705284ed2eedb5f4bd29398fa3c",
+        "exact_match": true
+      }
+    ]
+  },
+  "hardware": {
+    "cuda_available": false,
+    "training_status": "blocked: installed torch build is CPU-only"
+  },
+  "limitations": [
+    "Checkpoint tensor metadata is inspected without loading the full state into memory.",
+    "The fine-tuning CLI has no seed option; this checkout hard-codes 666 for data shuffling.",
+    "The v1 Base checkpoint is pretrained, not a personalized fine-tune."
+  ]
+}

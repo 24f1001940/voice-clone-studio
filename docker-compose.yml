@@ -1,0 +1,28 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      VOICE_STUDIO_DATA: /app/studio_data
+      F5_TTS_ROOT: /app/F5-TTS
+      VOICE_STUDIO_API_TOKEN: ${VOICE_STUDIO_API_TOKEN:-}
+      PYTHONHASHSEED: "42"
+    volumes:
+      - ./studio_data:/app/studio_data
+      - ./F5-TTS:/app/F5-TTS:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://127.0.0.1:8000
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - api
+    restart: unless-stopped

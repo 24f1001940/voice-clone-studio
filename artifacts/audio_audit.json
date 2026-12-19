@@ -1,0 +1,41 @@
+{
+  "analysis_version": 1,
+  "recordings": [
+    {
+      "file": "my_ref_voice_backup.wav",
+      "bytes": 956204,
+      "codec": "pcm_s32le",
+      "sample_rate_hz": 24000,
+      "channels": 1,
+      "duration_seconds": 9.96,
+      "decoded_audio_duration_seconds": 9.96,
+      "declared_minus_decoded_seconds": 0.0,
+      "timestamp_reconciled_audio_duration_seconds": 9.96,
+      "decoded_analysis": "mono float32 at 16000 Hz",
+      "decoded_samples": 159360,
+      "peak_amplitude": 1.0159136056900024,
+      "rms_amplitude": 0.0959384368891204,
+      "dc_offset": 9.287794928164902e-06,
+      "samples_at_or_above_0_9999_percent": 0.0012550200803212851,
+      "10ms_frames_below_minus_60_dbfs_percent": 1.0040160642570282
+    },
+    {
+      "file": "Recording (3).m4a",
+      "bytes": 15944978,
+      "codec": "aac",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "duration_seconds": 725.521042,
+      "decoded_audio_duration_seconds": 621.931,
+      "declared_minus_decoded_seconds": 103.59,
+      "timestamp_reconciled_audio_duration_seconds": 725.432,
+      "decoded_analysis": "mono float32 at 16000 Hz",
+      "decoded_samples": 9950890,
+      "peak_amplitude": 1.442081332206726,
+      "rms_amplitude": 0.27732933352445427,
+      "dc_offset": 0.0004299710888010824,
+      "samples_at_or_above_0_9999_percent": 0.9599141383333551,
+      "10ms_frames_below_minus_60_dbfs_percent": 11.345328252375669
+    }
+  ]
+}

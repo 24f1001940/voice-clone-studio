@@ -1,0 +1,37 @@
+model:
+  name: F5TTS_v1_Base
+  source_commit: 2f866649b779881af8bd644e76b9a6d95053da29
+  pretrained_checkpoint: F5-TTS/ckpts/my_voice/pretrained_model_1250000.safetensors
+  tokenizer: pinyin
+  vocabulary: F5-TTS/data/Emilia_ZH_EN_pinyin/vocab.txt
+  expected_vocabulary_entries: 2545
+
+dataset:
+  name: voice_studio_en_pinyin
+  arrow_directory: F5-TTS/data/voice_studio_en_pinyin
+  sample_rate_hz: 24000
+  intended_clip_seconds: [2.5, 10]
+  review_machine_transcripts: true
+
+training:
+  epochs: 25
+  learning_rate: 0.00001
+  batch_size_per_gpu: 1600
+  batch_size_type: frame
+  max_samples: 16
+  grad_accumulation_steps: 2
+  max_grad_norm: 1.0
+  num_warmup_updates: 50
+  save_per_updates: 2000
+  last_per_updates: 250
+  mixed_precision: fp16
+  logger: null
+  python_hash_seed_environment: "42"
+  upstream_data_shuffle_seed: 666
+
+runtime:
+  observed_python: "3.14.6"
+  observed_torch: "2.14.1+cpu"
+  cuda_available: false
+  training_status: blocked
+  block_reason: "PyTorch is CPU-only; no CUDA GPU is available in this environment."
